@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Für Pia 💌</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family: 'Georgia', serif;
+overflow:hidden;
+background:#0b1020;
+color:white;
+}
+
+/* ================= FIRST PAGE LETTER ================= */
+#letterPage{
+position:fixed;
+inset:0;
+display:flex;
+align-items:center;
+justify-content:center;
+background:radial-gradient(circle at center,#1e293b,#0b1020);
+z-index:10;
+}
+
+.envelope{
+width:300px;
+height:200px;
+background:#f5e6c8;
+border-radius:8px;
+position:relative;
+cursor:pointer;
+box-shadow:0 20px 60px rgba(0,0,0,.6);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:28px;
+font-weight:bold;
+color:#7c2d12;
+transition:transform .4s ease;
+}
+
+.envelope:hover{
+transform:scale(1.05);
+}
+
+.hearts{
+position:absolute;
+inset:0;
+pointer-events:none;
+}
+
+.heart{
+position:absolute;
+color:#ff4d6d;
+animation:floatUp 6s linear infinite;
+font-size:18px;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-300px);opacity:0;}
+}
+
+/* ================= BACKGROUND VIDEO ================= */
+.bg-video{
+position:fixed;
+inset:0;
+z-index:0;
+display:none;
+}
+.bg-video video{
+width:100%;
+height:100%;
+object-fit:cover;
+filter:brightness(.8);
+}
+.bg-video::after{
+content:"";
+position:absolute;
+inset:0;
+background:rgba(0,0,0,.5);
+}
+
+/* ================= MAIN CONTENT ================= */
+.wrap{
+position:relative;
+z-index:2;
+min-height:100vh;
+display:none;
+place-items:center;
+padding:24px;
+}
+
+.card{
+width:min(760px,92vw);
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(14px);
+border-radius:28px;
+padding:26px 22px;
+text-align:center;
+box-shadow:0 18px 60px rgba(0,0,0,.5);
+}
+
+.intro-text{
+display:flex;
+flex-direction:column;
+gap:14px;
+font-size:18px;
+line-height:1.6;
+}
+
+.intro-text span{
+opacity:0;
+transform:translateY(10px);
+animation:fadeLine 1.2s ease forwards;
+}
+
+@keyframes fadeLine{
+to{opacity:1;transform:none;}
+}
+
+button{
+border:0;
+border-radius:16px;
+padding:14px 22px;
+font-size:16px;
+font-weight:700;
+cursor:pointer;
+margin:6px;
+}
+
+.yes{
+background:linear-gradient(135deg,#34d399,#22c55e);
+color:#062016;
+}
+
+.no{
+background:rgba(255,255,255,.2);
+color:white;
+position:absolute;
+}
+
+.buttons{
+margin-top:20px;
+position:relative;
+min-height:60px;
+}
+
+.overlay{
+position:fixed;
+inset:0;
+display:none;
+place-items:center;
+background:rgba(0,0,0,.6);
+z-index:5;
+}
+
+.overlay.show{display:grid;}
+
+.modal{
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(14px);
+border-radius:28px;
+padding:24px;
+max-width:600px;
+text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LETTER PAGE -->
+<div id="letterPage">
+<div class="envelope" id="openLetter">
+Für Pia 💌
+<div class="hearts">
+<span class="heart" style="left:20%;animation-delay:0s;">❤</span>
+<span class="heart" style="left:50%;animation-delay:1s;">❤</span>
+<span class="heart" style="left:75%;animation-delay:2s;">❤</span>
+</div>
+</div>
+</div>
+
+<!-- VIDEO BACKGROUND -->
+<div class="bg-video" id="videoBg">
+<video autoplay muted loop playsinline>
+<source src="northern-lights.mp4" type="video/mp4">
+</video>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="wrap" id="mainContent">
+<div class="card">
+
+<div id="intro">
+<div id="introMessage" class="intro-text">
+<span>Ich will, dass du eines weißt: 💫</span>
+<span>Ich werde immer hart dafür arbeiten, dir jeden Wunsch zu erfüllen. 🤍</span>
+<span>Für dein Lächeln würde ich alles tun, wirklich alles. ✨</span>
+<span>Ich bringe dir das Leuchten der Nordlichter. 🌌</span>
+<span>Denn dein Glück bedeutet mir mehr als alles andere. 💙</span>
+</div>
+
+<div class="buttons">
+<button class="yes" id="startBtn">Weiter 💌</button>
+</div>
+</div>
+
+<div id="questionArea" style="display:none;">
+<h1>Will you be my Valentine? 💘</h1>
+<div class="buttons">
+<button class="yes" id="yesBtn">Yes 💖</button>
+<button class="no" id="noBtn">No 🙃</button>
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="overlay" id="overlay">
+<div class="modal">
+<h2>💖 YAYYYYY 💖</h2>
+<p>
+Du hast mir gerade die ganze Woche versüßt. ✨<br><br>
+Mach dich am <b>14. Februar um 21:00 Uhr</b> bereit —<br>
+wir gehen ins <b>beste Steakhouse der Stadt</b>. 🥩🍷<br><br>
+Ich werde dich wie eine Prinzessin behandeln. 👑💙
+</p>
+</div>
+</div>
+
+<audio id="bgMusic">
+<source src="i-wanna-touch-the-northern-lights.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Letter open
+const letter = document.getElementById("openLetter");
+const letterPage = document.getElementById("letterPage");
+const mainContent = document.getElementById("mainContent");
+const videoBg = document.getElementById("videoBg");
+const music = document.getElementById("bgMusic");
+
+letter.onclick = async () => {
+letterPage.style.display = "none";
+videoBg.style.display = "block";
+mainContent.style.display = "grid";
+music.volume = 0.4;
+music.currentTime = 0;
+await music.play();
+};
+
+// Intro animation timing
+document.querySelectorAll("#introMessage span")
+.forEach((line,i)=>line.style.animationDelay=`${i*1.2}s`);
+
+// Transition
+startBtn.onclick=()=>{
+intro.style.display="none";
+questionArea.style.display="block";
+moveNo();
+};
+
+const noBtn=document.getElementById("noBtn");
+function moveNo(){
+noBtn.style.left=Math.random()*200+"px";
+noBtn.style.top=Math.random()*120+"px";
+}
+noBtn.onmouseenter=moveNo;
+
+yesBtn.onclick=()=>{
+overlay.classList.add("show");
+};
+</script>
+
+</body>
+</html>
